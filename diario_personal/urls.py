@@ -27,6 +27,7 @@ urlpatterns = [
     path('agregar-comentario/', views.ComentarioCreateView.as_view(), name='agregar_comentario'),
     path('agregar-entrada/', views.EntradaCreateView.as_view(), name='agregar_entrada'),
 
+    path('eliminar-usuario/<int:pk>/', views.eliminar_usuario, name='eliminar_usuario'),
     path('editar-usuario/<int:pk>/', views.UserUpdateView.as_view(), name='edit_usuario'),
     path('editar-categoria/<int:pk>/', views.CategoriaUpdateView.as_view(), name='edit_categoria'),
     path('editar-comentario/<int:pk>/', views.ComentarioUpdateView.as_view(), name='edit_comentario'),

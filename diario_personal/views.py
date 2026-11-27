@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
+from django.views.decorators.http import require_POST
 from rest_framework import viewsets
 from . import serializer as ser
 from .forms import (
@@ -79,8 +80,19 @@ class UsuarioViewSet(viewsets.ModelViewSet):
 # LIST VIEWS
 class UserListView(ListView):
 	model = Usuario
+	queryset = Usuario.objects.filter(activo=True)
 	template_name = 'diario_personal/usersViews/user_list.html'
 	context_object_name = 'users'
+
+
+@require_POST
+def eliminar_usuario(request, pk):
+	usuario = get_object_or_404(Usuario, pk=pk, activo=True)
+	usuario.activo = False
+	usuario.is_active = False
+	usuario.save(update_fields=["activo", "is_active"])
+	return redirect("listado_usuarios")
+
 
 class UserDetailView(DetailView):
 	model = Usuario

@@ -16,7 +16,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
-from diario_personal.views import home
+from diario_personal.views import UserCreateView, home
+from django.contrib.auth import views as auth_views
 
 handler404 = 'diario_personal.views.not_found'
 
@@ -24,4 +25,8 @@ urlpatterns = [
     path('', home, name='home'),
     path('admin/', admin.site.urls),
     path('diario_personal/', include('diario_personal.urls')),
+
+    path('login/', auth_views.LoginView.as_view(), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('registro/', UserCreateView.as_view(), name='registro'),
 ]
