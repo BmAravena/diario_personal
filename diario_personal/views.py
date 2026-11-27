@@ -8,6 +8,7 @@ from .forms import (
 	CategoriaUpdateForm,
 	ComentarioCreationForm,
 	ComentarioUpdateForm,
+	EntradaCreationForm,
 	EntradaUpdateForm,
 	UsuarioCreationForm,
 	UsuarioUpdateForm,
@@ -114,6 +115,13 @@ class EntradaUpdateView(UpdateView):
 
 
 # CREATE VIEWS
+class EntradaCreateView(CreateView):
+	model = Entrada
+	form_class = EntradaCreationForm
+	template_name = 'diario_personal/entradasViews/create_entrada.html'
+	success_url = reverse_lazy('listado_entradas')
+
+
 class UserCreateView(CreateView):
 	model = Usuario
 	form_class = UsuarioCreationForm

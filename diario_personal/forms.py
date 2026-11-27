@@ -62,6 +62,28 @@ class EntradaUpdateForm(forms.ModelForm):
         }
 
 
+class EntradaCreationForm(forms.ModelForm):
+    class Meta:
+        model = Entrada
+        fields = ("titulo", "contenido", "autor", "categorias", "estado", "visibilidad")
+        labels = {
+            "titulo": "Título",
+            "contenido": "Contenido",
+            "autor": "Autor",
+            "categorias": "Categorías",
+            "estado": "Estado",
+            "visibilidad": "Visibilidad",
+        }
+        widgets = {
+            "titulo": forms.TextInput(attrs={"class": "form-control"}),
+            "contenido": forms.Textarea(attrs={"class": "form-control", "rows": 8}),
+            "autor": forms.Select(attrs={"class": "form-select"}),
+            "categorias": forms.SelectMultiple(attrs={"class": "form-select"}),
+            "estado": forms.Select(attrs={"class": "form-select"}),
+            "visibilidad": forms.Select(attrs={"class": "form-select"}),
+        }
+
+
 class CategoriaCreationForm(forms.ModelForm):
     class Meta:
         model = Categoria
