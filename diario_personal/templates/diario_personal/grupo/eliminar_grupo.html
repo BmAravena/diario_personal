@@ -1,0 +1,18 @@
+{% extends "diario_personal/base.html" %}
+
+{% block title %}Eliminar grupo | Diario personal{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Eliminar grupo</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p>¿Estás seguro de que deseas eliminar el grupo <strong>{{ object.name }}</strong>?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{% url 'listado_grupos' %}" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

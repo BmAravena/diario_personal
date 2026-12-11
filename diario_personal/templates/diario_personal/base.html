@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Diario personal{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/aesthetic.css' %}?v=vapor-20261029-1">
-    <link rel="stylesheet" href="{% static 'css/estilos.css' %}?v=20261106-1">
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}?v=20261211-2">
 
     <link rel="icon" type="image/png" href="{% static 'images/icon.png' %}?v=1">
     <script src="{% static 'js/jquery_v4.0.0.js' %}"></script>
@@ -25,21 +25,59 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="menuPrincipal">
-                <ul class="navbar-nav">
+                <ul class="navbar-nav align-items-md-center gap-md-2">
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'home' %}">Inicio</a>
                     </li>
+                    {% if perms.diario_personal.view_entrada %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_entradas' %}">Entradas</a>
+                    </li>
+                    {% endif %}
+                    {% if perms.auth.view_group %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_grupos' %}">Grupos</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'swagger' %}">API</a>
+                    </li>
+                    {% if request.user.is_authenticated %}
+                    <li class="nav-item">
+                        <span class="navbar-text text-white-50 me-2">
+                            {{ request.user.username }}
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <form id="logout-form" action="{% url 'logout' %}" method="post" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+                        </form>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light btn-sm" href="{% url 'login' %}">Iniciar sesión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-light btn-sm" href="{% url 'registro' %}">Registrarse</a>
+                    </li>
+                    {% endif %}
                 </ul>
             </div>
-
-            <form action="{% url 'logout' %}" class="form-inline my-2 my-lg-0">
-                <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
-                <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
-            </form>
         </div>
     </nav>
 
     <main class="container app-main py-5">
+        {% if messages %}
+        <div class="app-messages mb-4">
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 

@@ -1,0 +1,50 @@
+{% extends "diario_personal/base.html" %}
+
+{% block title %}Grupos | Diario personal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Grupos y permisos</h1>
+    {% if perms.auth.add_group %}
+    <a href="{% url 'agregar_grupo' %}" class="btn btn-primary">Nuevo grupo</a>
+    {% endif %}
+</div>
+
+<section class="card shadow-sm">
+    <div class="card-body">
+        {% if grupos %}
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Grupo</th>
+                        <th scope="col">Permisos</th>
+                        <th scope="col">Usuarios</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for grupo in grupos %}
+                    <tr>
+                        <td>{{ grupo.name }}</td>
+                        <td>{{ grupo.permissions.count }}</td>
+                        <td>{{ grupo.user_set.count }}</td>
+                        <td>
+                            {% if perms.auth.change_group %}
+                            <a href="{% url 'edit_grupo' grupo.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                            {% endif %}
+                            {% if perms.auth.delete_group %}
+                            <a href="{% url 'eliminar_grupo' grupo.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-body-secondary mb-0">No hay grupos creados.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

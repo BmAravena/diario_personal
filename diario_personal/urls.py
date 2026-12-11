@@ -17,6 +17,13 @@ enrutador.register(r'usuarios', views.UsuarioViewSet)
 urlpatterns = [
     path('', include(enrutador.urls)),
 
+    path('vista-protegida/', views.vista_protegida, name='vista_protegida'),
+
+    path('lista-grupos/', views.ListadoGrupos.as_view(), name='listado_grupos'),
+    path('agregar-grupo/', views.CrearGrupo.as_view(), name='agregar_grupo'),
+    path('editar-grupo/<int:pk>/', views.ActualizarGrupo.as_view(), name='edit_grupo'),
+    path('eliminar-grupo/<int:pk>/', views.EliminarGrupo.as_view(), name='eliminar_grupo'),
+
     path('lista-usuarios/', views.UserListView.as_view(), name='listado_usuarios'),
     path('lista-categorias/', views.CategoriaListView.as_view(), name='listado_categorias'),
     path('lista-comentarios/', views.ComentarioListView.as_view(), name='listado_comentarios'),
@@ -28,6 +35,9 @@ urlpatterns = [
     path('agregar-entrada/', views.EntradaCreateView.as_view(), name='agregar_entrada'),
 
     path('eliminar-usuario/<int:pk>/', views.eliminar_usuario, name='eliminar_usuario'),
+    path('eliminar-entrada/<int:pk>/', views.eliminar_entrada, name='eliminar_entrada'),
+    path('eliminar-comentario/<int:pk>/', views.eliminar_comentario, name='eliminar_comentario'),
+    path('eliminar-categoria/<int:pk>/', views.eliminar_categoria, name='eliminar_categoria'),
     path('editar-usuario/<int:pk>/', views.UserUpdateView.as_view(), name='edit_usuario'),
     path('editar-categoria/<int:pk>/', views.CategoriaUpdateView.as_view(), name='edit_categoria'),
     path('editar-comentario/<int:pk>/', views.ComentarioUpdateView.as_view(), name='edit_comentario'),

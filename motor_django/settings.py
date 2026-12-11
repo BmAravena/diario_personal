@@ -45,7 +45,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'drf_yasg'
 ]
+
+# Modelo de usuario personalizado (extiende AbstractUser)
+AUTH_USER_MODEL = 'diario_personal.Usuario'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -112,7 +116,23 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-LOGIN_REDIRECT_URL = 'home'
+# Autenticación / redirecciones
+LOGIN_REDIRECT_URL = '/'
+LOGIN_URL = 'login'
+LOGOUT_REDIRECT_URL = 'login'
+
+# Configuración de la sesión
+SESSION_COOKIE_AGE = 3600                             # expira en 1 hora
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True                # expira al cerrar el navegador
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+
+# Formato global de fechas para Django REST Framework
+REST_FRAMEWORK = {
+    'DATETIME_FORMAT': '%Y-%m-%d %H:%M:%S',
+    'DATETIME_INPUT_FORMATS': ['%d-%m-%Y %H:%M:%S', '%d-%m-%Y', 'iso-8601'],
+    'DATE_FORMAT': '%d-%m-%Y',
+    'DATE_INPUT_FORMATS': ['%d-%m-%Y'],
+}
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/

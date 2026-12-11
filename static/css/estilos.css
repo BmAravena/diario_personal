@@ -12,8 +12,19 @@
 .app-main {
     min-height: calc(100vh - 56px);
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+}
+
+/* Las filas deben ocupar todo el ancho disponible dentro del main flex. */
+.app-main > .row {
+    width: 100%;
+}
+
+/* Los mensajes ocupan todo el ancho y se ubican sobre el contenido. */
+.app-main > .app-messages {
+    width: 100%;
 }
 
 .user-list-page,

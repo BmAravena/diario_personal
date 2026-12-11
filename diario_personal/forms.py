@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import Group, Permission
 
 from .models import Categoria, Comentario, Entrada, Usuario
 
@@ -61,6 +62,10 @@ class EntradaUpdateForm(forms.ModelForm):
             "visibilidad": forms.Select(attrs={"class": "form-select"}),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["categorias"].queryset = Categoria.objects.filter(activo=True)
+
 
 class EntradaCreationForm(forms.ModelForm):
     class Meta:
@@ -82,6 +87,10 @@ class EntradaCreationForm(forms.ModelForm):
             "estado": forms.Select(attrs={"class": "form-select"}),
             "visibilidad": forms.Select(attrs={"class": "form-select"}),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["categorias"].queryset = Categoria.objects.filter(activo=True)
 
 
 class CategoriaCreationForm(forms.ModelForm):
@@ -141,3 +150,39 @@ class ComentarioUpdateForm(forms.ModelForm):
             "autor": forms.Select(attrs={"class": "form-select"}),
             "contenido": forms.Textarea(attrs={"class": "form-control", "rows": 4}),
         }
+
+
+class FormularioGrupo(forms.ModelForm):
+    """Formulario para crear/editar grupos con sus permisos y usuarios."""
+
+    permissions = forms.ModelMultipleChoiceField(
+        queryset=Permission.objects.select_related("content_type").all(),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+        label="Permisos",
+    )
+    usuarios = forms.ModelMultipleChoiceField(
+        queryset=Usuario.objects.filter(activo=True),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+        label="Usuarios",
+    )
+
+    class Meta:
+        model = Group
+        fields = ["name", "permissions"]
+        labels = {"name": "Nombre del grupo"}
+        widgets = {
+            "name": forms.TextInput(attrs={"class": "form-control"}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            self.fields["usuarios"].initial = self.instance.user_set.all()
+
+    def save(self, commit=True):
+        grupo = super().save(commit=commit)
+        if commit:
+            grupo.user_set.set(self.cleaned_data["usuarios"])
+        return grupo

@@ -1,0 +1,35 @@
+{% extends "diario_personal/base.html" %}
+
+{% block title %}Administrar grupo | Diario personal{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Administrar grupo</h1>
+
+<form method="post" class="card shadow-sm">
+    {% csrf_token %}
+    <div class="card-body">
+        {{ form.non_field_errors }}
+
+        <div class="mb-3">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.permissions.label_tag }}
+            <div class="form-check-list">{{ form.permissions }}</div>
+            {{ form.permissions.errors }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.usuarios.label_tag }}
+            <div class="form-check-list">{{ form.usuarios }}</div>
+            {{ form.usuarios.errors }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="{% url 'listado_grupos' %}" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

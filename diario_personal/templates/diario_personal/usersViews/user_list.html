@@ -5,7 +5,9 @@
 {% block content %}
     <div class="user-list-page">
         <div class="user-list-actions">
+            {% if perms.diario_personal.add_usuario %}
             <a href="{% url 'agregar_usuario' %}" class="btn btn-primary">Agregar usuario</a>
+            {% endif %}
         </div>
         <section class="w-100 card border-primary shadow-sm user-list-card">
             <div class="card-header bg-primary text-white">
@@ -39,9 +41,12 @@
                                             <a href="{% url 'detalle_usuario' user.pk %}" class="btn btn-sm btn-outline-secondary">
                                                 Ver detalle
                                             </a>
+                                            {% if perms.diario_personal.change_usuario %}
                                             <a href="{% url 'edit_usuario' user.pk %}" class="btn btn-sm btn-outline-primary">
                                                 Editar
                                             </a>
+                                            {% endif %}
+                                            {% if perms.diario_personal.delete_usuario %}
                                             <form method="post" action="{% url 'eliminar_usuario' user.pk %}" class="d-inline"
                                                   onsubmit="return confirm('¿Eliminar este usuario? Se desactivará, pero sus datos se conservarán.');">
                                                 {% csrf_token %}
@@ -49,6 +54,7 @@
                                                     Eliminar
                                                 </button>
                                             </form>
+                                            {% endif %}
                                         </td>
                                     </tr>
                                 {% endfor %}

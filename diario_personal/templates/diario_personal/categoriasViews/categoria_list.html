@@ -38,6 +38,15 @@
                                             <a href="{% url 'edit_categoria' categoria.pk %}" class="btn btn-sm btn-outline-primary">
                                                 Editar
                                             </a>
+                                            {% if perms.diario_personal.delete_categoria %}
+                                            <form method="post" action="{% url 'eliminar_categoria' categoria.pk %}" class="d-inline"
+                                                  onsubmit="return confirm('¿Eliminar esta categoría? Las entradas asociadas no se eliminarán.');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    Eliminar
+                                                </button>
+                                            </form>
+                                            {% endif %}
                                         </td>
                                     </tr>
                                 {% endfor %}

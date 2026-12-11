@@ -8,11 +8,17 @@
             <p class="lead text-body-secondary mb-4">
                 Escribe, organiza y revisa tus entradas en un solo lugar.
             </p>
+            {% if mensaje_bienvenida %}
+            <p class="text-success fw-semibold">{{ mensaje_bienvenida }} {{ request.user.username }}</p>
+            {% endif %}
             <div class="d-flex flex-wrap gap-3 justify-content-center">
                 <a class="btn btn-primary px-4 py-2" href="{% url 'listado_categorias' %}">Categorías</a>
                 <a class="btn btn-outline-primary px-4 py-2" href="{% url 'listado_comentarios' %}">Comentarios</a>
                 <a class="btn btn-outline-primary px-4 py-2" href="{% url 'listado_entradas' %}">Entradas</a>
-                <a class="btn btn-outline-primary px-4 py-2" href="{% url 'listado_usuarios' %}">Users</a>
+                <a class="btn btn-outline-primary px-4 py-2" href="{% url 'listado_usuarios' %}">Usuarios</a>
+                {% if perms.auth.view_group %}
+                <a class="btn btn-outline-secondary px-4 py-2" href="{% url 'listado_grupos' %}">Grupos y permisos</a>
+                {% endif %}
             </div>
         </div>
     </section>

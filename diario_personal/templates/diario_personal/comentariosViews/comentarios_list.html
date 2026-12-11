@@ -38,6 +38,15 @@
                                             <a href="{% url 'edit_comentario' comentario.pk %}" class="btn btn-sm btn-outline-primary">
                                                 Editar
                                             </a>
+                                            {% if perms.diario_personal.delete_comentario %}
+                                            <form method="post" action="{% url 'eliminar_comentario' comentario.pk %}" class="d-inline"
+                                                  onsubmit="return confirm('¿Eliminar este comentario? Esta acción no se puede deshacer.');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    Eliminar
+                                                </button>
+                                            </form>
+                                            {% endif %}
                                         </td>
                                     </tr>
                                 {% endfor %}

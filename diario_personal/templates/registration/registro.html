@@ -1,0 +1,30 @@
+{% extends "diario_personal/base.html" %}
+
+{% block title %}Registro | Diario personal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm border-primary">
+            <div class="card-header bg-primary text-white">
+                <h1 class="h4 mb-0">Crear una cuenta</h1>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <p class="mb-1">Registro incorrecto. Inténtelo nuevamente.</p>
+                    </div>
+                    {% endif %}
+                    <button type="submit" class="btn btn-primary w-100">Registrarse</button>
+                </form>
+                <p class="mt-3 mb-0">
+                    ¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

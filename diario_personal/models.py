@@ -9,7 +9,7 @@ Configurar AUTH_USER_MODEL = 'diario.Usuario' en settings.py
 """
 
 from django.conf import settings
-from django.contrib.auth.models import AbstractUser, Group, Permission
+from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
 from django.db import models
 
@@ -38,26 +38,20 @@ class PerfilAcceso(models.Model):
 class Usuario(AbstractUser):
     """Usuario del sistema. Extiende el modelo de auth de Django."""
 
+    # Campos personalizados agregados al usuario nativo de Django
+    telefono = models.CharField(max_length=20, blank=True, null=True)
+    fecha_nacimiento = models.DateField(blank=True, null=True)
+    biografia = models.TextField(blank=True)
+
     perfiles = models.ManyToManyField(
         PerfilAcceso, related_name="usuarios", blank=True
     )
     fecha_registro = models.DateTimeField(auto_now_add=True)
     activo = models.BooleanField(default=True)
 
-    # Se sobreescriben para evitar el choque de reverse accessors con
-    # auth.User (fields.E304) al usar un modelo de usuario personalizado.
-    groups = models.ManyToManyField(
-        Group,
-        related_name="diario_usuarios",
-        blank=True,
-        verbose_name="groups",
-    )
-    user_permissions = models.ManyToManyField(
-        Permission,
-        related_name="diario_usuarios_permisos",
-        blank=True,
-        verbose_name="user permissions",
-    )
+    # groups y user_permissions se heredan de AbstractUser. Al definir
+    # AUTH_USER_MODEL ya no es necesario sobreescribirlos y se conserva la
+    # relación inversa estándar Group.user_set.
 
     class Meta:
         verbose_name = "Usuario"
@@ -77,6 +71,7 @@ class Usuario(AbstractUser):
 class Categoria(models.Model):
     nombre = models.CharField(max_length=100, unique=True)
     descripcion = models.TextField(blank=True)
+    activo = models.BooleanField(default=True, db_index=True)
 
     class Meta:
         verbose_name = "Categoría"
@@ -251,6 +246,7 @@ class Comentario(models.Model):
     )
     contenido = models.TextField()
     fecha = models.DateTimeField(auto_now_add=True)
+    activo = models.BooleanField(default=True, db_index=True)
 
     class Meta:
         verbose_name = "Comentario"
